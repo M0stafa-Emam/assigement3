@@ -1,0 +1,30 @@
+What is the Node.js Event Loop?
+هو ببساطه الي بيقدر يخلي النود تشغل الكود وتعملو رن بس بطريه غير متزامنه يعني يقرا اكتر من سطر او حدث ف نفس الوقت "Asynchronous"
+
+
+What is Libuv and What Role Does It Play in Node.js?
+هو زي مجموعه اكواد مكتوبه بلغة c وهو الي بيقدر يخلي النود تنفذ الايفنت لوب وتشتغل علي اي نظام تشغيل  ف هو زي كومبالير بيحول من نود ل c 
+
+
+How Does Node.js Handle Asynchronous Operations Under the Hood?
+هي النود اصلا synchronous بس بتشتغل بنظام Asynchronous لانها بمجرد ما تقابل عمليه بتاخد وقت زي settimeout ف بيسلمها ل الLibuv 
+و وقتها الي بيشتغل عليه بيبقا Thread Pool او ممكن تتعمل non-blocking ودي الي بيحددها ال Libuv وبعدين يرجع callback ل غرفه الانتظار الي هي queue 
+وبعد كدا تنزل الاستاك وتتنفذ 
+
+
+What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
+اولا Call Stack دا الي بيتنفذ فيه الكود الحالي الجهاز انو يتعملو رن ومش هيدخل قايمه انتظار زي مثلا امر console.log
+تاني حاجه  Event Queue دا المكان الي بيرجع فيه الcallbacks الجاهزه للتنفيذ بعد ما تكون اخدت وقتها وخلصت ف بترجع هنا قبل ما تدخل الاستاك 
+Event Loop دا الي بينقل ال callbacks من ال queue ل call stack وبيخلي النود non-blocking 
+
+
+What is the Node.js Thread Pool and How to Set the Thread Pool Size?
+Thread Pool هو بيبقا عباره عن مجموعه من ال threads 	ف الخلفيه بتشتغل علي العمليات الي بتاخد وقت كبير او وقت انتظار وبتشتغل علي العمليات دي علشان متوقفش الايفنت لوب الرئيسي 
+هو الطبيعي او الافتراضي بيبقو 4 threads 
+ممكن اغير عددهم عن طريق التيرمنال بالكود UV_THREADPOOL_SIZE=8 node 
+
+
+How Does Node.js Handle Blocking and Non-Blocking Code Execution?
+النود بتشتغل مع ال  Blocking انو بيتنفذ ف ال call stack علطول لانو مش بياخد وقت ومش هيوقف الايفنت لوب او هيبطأ حركه الكود ف حاجه 
+انما ال Non-Blocking بتبقا عملياتهتوقف الكود او هتمنع الي تحتها من انهم يشتغلو لحد ما هي تخلص ف النود بتتعامل معاها عن طريق ال Thread pool 
+ف الي تحتها بيكمل عادي خلل ما هي اصلا الجزء دا لسه شغال مع ال thread pool ولما يخلص بيروح علي ال queue وبعدين ل ال stack وبكدا الكود موقفش وكلو اتنفذ من غير ما حاجه تقف تستني 
